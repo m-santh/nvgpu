@@ -9,6 +9,7 @@ ccflags-y += -I$(srctree.nvgpu-next)/drivers/gpu/nvgpu
 ccflags-y += -I$(srctree)/drivers/devfreq
 
 ccflags-y += -Wno-multichar
+ccflags-y += -Wno-sign-compare
 ccflags-y += -Werror
 ccflags-y += -Wno-error=cpp
 ifeq ($(VERSION),4)

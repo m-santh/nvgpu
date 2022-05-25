@@ -354,6 +354,23 @@ int __nvgpu_get_pte(struct gk20a *g, struct vm_gk20a *vm, u64 vaddr, u32 *pte);
  */
 int __nvgpu_set_pte(struct gk20a *g, struct vm_gk20a *vm, u64 vaddr, u32 *pte);
 
+/**
+ * __nvgpu_update_paddr - Remap a virtual address to a new physical address
+ *
+ * @g     - The GPU.
+ * @vm    - VM to look in.
+ * @vaddr - GPU virtual address.
+ * @paddr - The new physical address to map to
+ *
+ * This function is a combination of __nvgpu_get_pte() and __nvgpu_set_pte().
+ * It searches for an existing PTE associated with @vaddr, and then updates
+ * only the physical address pointed to in the PTE to @paddr. All other
+ * attributes/fields of the PTE are preserved.
+ *
+ * This function returns the number of bytes mapped on success and -EINVAL
+ * otherwise.
+ */
+int __nvgpu_update_paddr(struct gk20a *g, struct vm_gk20a *vm, u64 vaddr, u64 paddr);
 
 /*
  * Internal debugging routines. Probably not something you want to use.

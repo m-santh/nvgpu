@@ -261,6 +261,8 @@ struct nvgpu_mapped_buf *nvgpu_vm_map(struct vm_gk20a *vm,
 				      struct vm_gk20a_mapping_batch *batch,
 				      enum nvgpu_aperture aperture);
 
+void nvgpu_vm_remap(struct nvgpu_mapped_buf *m);
+
 void nvgpu_vm_unmap(struct vm_gk20a *vm, u64 offset,
 		    struct vm_gk20a_mapping_batch *batch);
 

@@ -124,8 +124,10 @@ void gk20a_mm_unpin(struct device *dev, struct dma_buf *dmabuf,
 	struct gk20a_dmabuf_priv *priv = dma_buf_get_drvdata(dmabuf, dev);
 	dma_addr_t dma_addr;
 
-	if (IS_ERR(priv) || !priv)
+	if (IS_ERR(priv) || !priv) {
+		printk(KERN_ERR "nvgpu: Unable to access priv in gk20a_mm_unpin()\n");
 		return;
+	}
 
 	nvgpu_mutex_acquire(&priv->lock);
 	WARN_ON(priv->sgt != sgt);
