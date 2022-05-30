@@ -262,6 +262,7 @@ int nvgpu_vm_map_linux(struct vm_gk20a *vm,
 	mapped_buffer->os_priv.dmabuf = dmabuf;
 	mapped_buffer->os_priv.attachment = attachment;
 	mapped_buffer->os_priv.sgt    = sgt;
+	init_completion(&mapped_buffer->os_priv.swap_io_done);
 	nvmap_priv = nvmap_get_priv_list(dmabuf);
 	if (!IS_ERR(nvmap_priv))
 		list_add(&mapped_buffer->os_priv.nvmap_priv_entry, nvmap_priv);

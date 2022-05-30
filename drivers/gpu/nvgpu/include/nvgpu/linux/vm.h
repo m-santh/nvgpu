@@ -51,6 +51,7 @@ struct nvgpu_mapped_buf_priv {
 	struct sg_table *sgt;
 	// For fast reverse lookup (FD -> mapped_buf)
 	struct list_head nvmap_priv_entry;
+	struct completion swap_io_done;
 };
 
 /* NVGPU_AS_MAP_BUFFER_FLAGS_DIRECT_KIND_CTRL must be set */
