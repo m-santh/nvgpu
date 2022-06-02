@@ -269,6 +269,7 @@ int nvgpu_vm_map_linux(struct vm_gk20a *vm,
 	else
 		// So we can always safely call list_del()
 		INIT_LIST_HEAD(&mapped_buffer->os_priv.nvmap_priv_entry);
+	mapped_buffer->os_priv.swap_sector = 0;
 
 	*gpu_va = mapped_buffer->addr;
 	return 0;
